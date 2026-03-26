@@ -17,7 +17,7 @@ class ProductController extends Controller
         $products = Product::all();
         return view('productos', compact('products'));
 
-        //return ProductResource::collection($products);
+        //return ProductResource::collection($products);nh0  
     }
 
     /**

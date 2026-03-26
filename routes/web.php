@@ -1,5 +1,6 @@
 <?php
-
+use App\http\Controllers\OrderController;
+use App\http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -27,8 +28,10 @@ Route::get('/insertar', function () {
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-Route::get('/products', [App\Http\Controllers\ProductController::class, 'index'])->name('productos.list');
+Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/products', [ProductController::class, 'index'])->name('productos.list');
 Route::get('/checkout', function () {
     return view('checkout');
 });
+
+Route::post('/checkout',[OrderController::class, 'store']);
