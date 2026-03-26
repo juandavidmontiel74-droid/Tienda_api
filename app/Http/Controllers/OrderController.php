@@ -26,6 +26,6 @@ class OrderController extends Controller
             ]);
         }
 
-        return redirect('/')->with('success', 'Orden creada correctamente');
+        return redirect('/checkout')->with('success', '¡Orden #' . $orden->id . ' creada correctamente!');
     }
 }
